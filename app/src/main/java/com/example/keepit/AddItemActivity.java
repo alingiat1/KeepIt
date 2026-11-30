@@ -1,4 +1,3 @@
-
 package com.example.keepit;
 
 import android.app.DatePickerDialog;
@@ -40,11 +39,21 @@ import java.util.Map;
 public class AddItemActivity extends AppCompatActivity {
 
     private View backButton;
-    private EditText etTitle, etPrice, etLink, etNote;
+
+    private EditText etTitle;
+    private EditText etPrice;
+    private EditText etLink;
+    private EditText etNote;
+
     private Spinner spinnerCategory;
-    private CardView cardReminder, cardSelectImage;
+
+    private CardView cardReminder;
+    private CardView cardSelectImage;
+
     private TextView tvReminderTime;
+
     private Button btnSave;
+
     private ImageView imagePreview;
 
     private FirebaseFirestore db;
@@ -60,7 +69,11 @@ public class AddItemActivity extends AppCompatActivity {
     private ActivityResultLauncher<Void> cameraLauncher;
 
     private final String[] categories = {
-            "מתכונים", "לקנות", "מתנות", "רעיונות", "מקומות"
+            "מתכונים",
+            "לקנות",
+            "מתנות",
+            "רעיונות",
+            "מקומות"
     };
 
     @Override
@@ -72,14 +85,19 @@ public class AddItemActivity extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
 
         backButton = findViewById(R.id.backButton);
+
         etTitle = findViewById(R.id.etTitle);
         etPrice = findViewById(R.id.etPrice);
         etLink = findViewById(R.id.etLink);
         etNote = findViewById(R.id.etNote);
+
         spinnerCategory = findViewById(R.id.spinnerCategory);
+
         cardReminder = findViewById(R.id.cardReminder);
-        tvReminderTime = findViewById(R.id.tvReminderTime);
         cardSelectImage = findViewById(R.id.cardSelectImage);
+
+        tvReminderTime = findViewById(R.id.tvReminderTime);
+
         btnSave = findViewById(R.id.btnSave);
 
         createImagePreview();
@@ -142,13 +160,17 @@ public class AddItemActivity extends AppCompatActivity {
         btnSave.setOnClickListener(v -> saveItem());
 
         itemId = getIntent().getStringExtra("ITEM_ID");
+
         isEditMode = itemId != null && !itemId.isEmpty();
 
         if (isEditMode) {
+
             btnSave.setText("שמירת שינויים");
+
             loadItemForEditing();
 
         } else {
+
             String incomingCategory =
                     getIntent().getStringExtra("CATEGORY_NAME");
 
@@ -157,6 +179,10 @@ public class AddItemActivity extends AppCompatActivity {
             }
         }
     }
+
+    // =========================
+    // טעינת פריט לעריכה
+    // =========================
 
     private void loadItemForEditing() {
 
@@ -175,11 +201,13 @@ public class AddItemActivity extends AppCompatActivity {
                 .addOnSuccessListener(document -> {
 
                     if (!document.exists()) {
+
                         Toast.makeText(
                                 this,
                                 "הפריט לא נמצא",
                                 Toast.LENGTH_SHORT
                         ).show();
+
                         finish();
                         return;
                     }
@@ -194,6 +222,7 @@ public class AddItemActivity extends AppCompatActivity {
                                 "אין הרשאה לערוך את הפריט",
                                 Toast.LENGTH_SHORT
                         ).show();
+
                         finish();
                         return;
                     }
@@ -211,7 +240,9 @@ public class AddItemActivity extends AppCompatActivity {
 
                     String reminder = document.getString("reminder");
 
-                    if (reminder != null) {
+                    if (reminder != null &&
+                            !reminder.isEmpty()) {
+
                         tvReminderTime.setText(reminder);
                     }
 
@@ -254,6 +285,10 @@ public class AddItemActivity extends AppCompatActivity {
         }
     }
 
+    // =========================
+    // בחירת תזכורת
+    // =========================
+
     private void chooseReminder() {
 
         Calendar calendar = Calendar.getInstance();
@@ -285,8 +320,12 @@ public class AddItemActivity extends AppCompatActivity {
                                                         date + " - " + time
                                                 );
                                             },
-                                            calendar.get(Calendar.HOUR_OF_DAY),
-                                            calendar.get(Calendar.MINUTE),
+                                            calendar.get(
+                                                    Calendar.HOUR_OF_DAY
+                                            ),
+                                            calendar.get(
+                                                    Calendar.MINUTE
+                                            ),
                                             true
                                     );
 
@@ -300,16 +339,13 @@ public class AddItemActivity extends AppCompatActivity {
         datePickerDialog.show();
     }
 
+    // =========================
+    // תצוגת תמונה
+    // =========================
+
     private void createImagePreview() {
 
         if (!(cardSelectImage.getChildAt(0) instanceof ViewGroup)) {
-
-            Toast.makeText(
-                    this,
-                    "לא ניתן להציג תצוגת תמונה. צריך לבדוק את קובץ ה-XML.",
-                    Toast.LENGTH_LONG
-            ).show();
-
             return;
         }
 
@@ -325,11 +361,18 @@ public class AddItemActivity extends AppCompatActivity {
                 )
         );
 
-        imagePreview.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        imagePreview.setScaleType(
+                ImageView.ScaleType.CENTER_CROP
+        );
+
         imagePreview.setVisibility(View.GONE);
 
         content.addView(imagePreview, 0);
     }
+
+    // =========================
+    // שמירת תמונה מהגלריה
+    // =========================
 
     private void saveGalleryImage(Uri uri) {
 
@@ -363,6 +406,10 @@ public class AddItemActivity extends AppCompatActivity {
             ).show();
         }
     }
+
+    // =========================
+    // שמירת תמונה מהמצלמה
+    // =========================
 
     private void saveCameraImage(Bitmap bitmap) {
 
@@ -439,6 +486,7 @@ public class AddItemActivity extends AppCompatActivity {
                      new FileOutputStream(destination)) {
 
             byte[] buffer = new byte[8192];
+
             int length;
 
             while ((length = input.read(buffer)) != -1) {
@@ -458,8 +506,11 @@ public class AddItemActivity extends AppCompatActivity {
         );
 
         if (bitmap != null) {
+
             imagePreview.setImageBitmap(bitmap);
+
             imagePreview.setVisibility(View.VISIBLE);
+
             imagePreview.setContentDescription(
                     "תמונה שנבחרה לפריט"
             );
@@ -471,7 +522,9 @@ public class AddItemActivity extends AppCompatActivity {
         imageFileName = null;
 
         if (imagePreview != null) {
+
             imagePreview.setImageDrawable(null);
+
             imagePreview.setVisibility(View.GONE);
         }
 
@@ -485,33 +538,61 @@ public class AddItemActivity extends AppCompatActivity {
     private int dpToPx(int dp) {
 
         return Math.round(
-                dp * getResources().getDisplayMetrics().density
+                dp * getResources()
+                        .getDisplayMetrics()
+                        .density
         );
     }
 
+    // =========================
+    // שמירת פריט
+    // =========================
+
     private void saveItem() {
 
-        String title = etTitle.getText().toString().trim();
-        String category = spinnerCategory.getSelectedItem().toString();
-        String price = etPrice.getText().toString().trim();
-        String link = etLink.getText().toString().trim();
-        String note = etNote.getText().toString().trim();
-        String reminder = tvReminderTime.getText().toString();
+        String title = etTitle.getText()
+                .toString()
+                .trim();
+
+        String category = spinnerCategory
+                .getSelectedItem()
+                .toString();
+
+        String price = etPrice.getText()
+                .toString()
+                .trim();
+
+        String link = etLink.getText()
+                .toString()
+                .trim();
+
+        String note = etNote.getText()
+                .toString()
+                .trim();
+
+        String reminder = tvReminderTime
+                .getText()
+                .toString();
 
         if (title.isEmpty()) {
+
             etTitle.setError("נא להזין כותרת לפריט");
+
             etTitle.requestFocus();
+
             return;
         }
 
         FirebaseUser user = mAuth.getCurrentUser();
 
         if (user == null) {
+
             Toast.makeText(
                     this,
                     "יש להתחבר לפני שמירת פריט",
                     Toast.LENGTH_SHORT
             ).show();
+
             return;
         }
 
@@ -527,20 +608,42 @@ public class AddItemActivity extends AppCompatActivity {
         itemData.put("note", note);
         itemData.put("reminder", reminder);
 
-        if (imageFileName != null) {
-            itemData.put("imageFileName", imageFileName);
-        } else {
-            itemData.put("imageFileName", FieldValue.delete());
+        // תיקון השגיאה:
+        // בפריט חדש לא משתמשים ב-FieldValue.delete()
+
+        if (imageFileName != null &&
+                !imageFileName.trim().isEmpty()) {
+
+            itemData.put(
+                    "imageFileName",
+                    imageFileName
+            );
+
+        } else if (isEditMode) {
+
+            itemData.put(
+                    "imageFileName",
+                    FieldValue.delete()
+            );
         }
 
         if (isEditMode) {
+
             updateExistingItem(itemData);
+
         } else {
+
             createNewItem(itemData);
         }
     }
 
-    private void createNewItem(Map<String, Object> itemData) {
+    // =========================
+    // יצירת פריט חדש
+    // =========================
+
+    private void createNewItem(
+            Map<String, Object> itemData
+    ) {
 
         db.collection("items")
                 .add(itemData)
@@ -553,12 +656,14 @@ public class AddItemActivity extends AppCompatActivity {
                     ).show();
 
                     Intent result = new Intent();
+
                     result.putExtra(
                             "ITEM_ID",
                             documentReference.getId()
                     );
 
                     setResult(RESULT_OK, result);
+
                     finish();
                 })
                 .addOnFailureListener(e -> {
@@ -573,12 +678,20 @@ public class AddItemActivity extends AppCompatActivity {
                 });
     }
 
-    private void updateExistingItem(Map<String, Object> itemData) {
+    // =========================
+    // עדכון פריט קיים
+    // =========================
+
+    private void updateExistingItem(
+            Map<String, Object> itemData
+    ) {
 
         FirebaseUser user = mAuth.getCurrentUser();
 
         if (user == null) {
+
             btnSave.setEnabled(true);
+
             return;
         }
 
@@ -587,7 +700,8 @@ public class AddItemActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(document -> {
 
-                    String ownerId = document.getString("userId");
+                    String ownerId =
+                            document.getString("userId");
 
                     if (!document.exists() ||
                             ownerId == null ||
@@ -610,10 +724,13 @@ public class AddItemActivity extends AppCompatActivity {
                             .addOnSuccessListener(unused -> {
 
                                 if (originalImageFileName != null &&
-                                        !originalImageFileName.equals(imageFileName)) {
+                                        !originalImageFileName.equals(
+                                                imageFileName
+                                        )) {
 
-                                    File oldImage =
-                                            getImageFile(originalImageFileName);
+                                    File oldImage = getImageFile(
+                                            originalImageFileName
+                                    );
 
                                     if (oldImage.exists()) {
                                         oldImage.delete();
@@ -627,9 +744,14 @@ public class AddItemActivity extends AppCompatActivity {
                                 ).show();
 
                                 Intent result = new Intent();
-                                result.putExtra("ITEM_ID", itemId);
+
+                                result.putExtra(
+                                        "ITEM_ID",
+                                        itemId
+                                );
 
                                 setResult(RESULT_OK, result);
+
                                 finish();
                             })
                             .addOnFailureListener(e -> {
@@ -649,7 +771,8 @@ public class AddItemActivity extends AppCompatActivity {
 
                     Toast.makeText(
                             this,
-                            "שגיאה בבדיקת הפריט: " + e.getMessage(),
+                            "שגיאה בבדיקת הפריט: " +
+                                    e.getMessage(),
                             Toast.LENGTH_LONG
                     ).show();
                 });

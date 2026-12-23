@@ -18,41 +18,21 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="18dp"
-            android:paddingEnd="18dp"
-            android:paddingTop="18dp"
-            android:paddingBottom="20dp">
+            android:padding="18dp">
 
-            <!-- לוגו וכותרת -->
-            <LinearLayout
+            <!-- Logo -->
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:text="KeepIt♡"
+                android:textColor="#8D3C60"
+                android:textSize="34sp"
+                android:fontFamily="cursive"
+                android:textStyle="italic"
+                android:gravity="center"
+                android:layout_marginBottom="16dp"/>
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="KeepIt♡"
-                    android:textColor="#8D3C60"
-                    android:textSize="34sp"
-                    android:fontFamily="cursive"
-                    android:textStyle="italic"
-                    android:gravity="center" />
-
-                <TextView
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:gravity="center"
-                    android:text="♡"
-                    android:textColor="#B84D79"
-                    android:textSize="27sp"
-                    android:background="#FBE0EB" />
-            </LinearLayout>
-
-            <!-- באנר ברכה -->
+            <!-- Welcome -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="112dp"
@@ -61,47 +41,31 @@
                 app:cardCornerRadius="26dp"
                 app:cardElevation="2dp">
 
-                <FrameLayout
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:orientation="vertical"
-                        android:gravity="center"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="ברוכה הבאה"
-                            android:textColor="#642B46"
-                            android:textSize="22sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="כל הדברים שאת אוהבת, במקום אחד ♡"
-                            android:textColor="#95506F"
-                            android:textSize="14sp"
-                            android:layout_marginTop="5dp" />
-                    </LinearLayout>
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="top|end"
-                        android:layout_margin="12dp"
-                        android:text="✧"
-                        android:textColor="#FFFFFF"
-                        android:textSize="25sp" />
+                        android:text="ברוכה הבאה"
+                        android:textColor="#642B46"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
 
-                </FrameLayout>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="כל הדברים שאת אוהבת, במקום אחד ♡"
+                        android:textColor="#95506F"
+                        android:textSize="14sp"
+                        android:layout_marginTop="5dp"/>
+                </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- כותרת קטגוריות -->
+            <!-- Categories title -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -109,9 +73,9 @@
                 android:textColor="#5E2E46"
                 android:textSize="21sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="12dp" />
+                android:layout_marginBottom="12dp"/>
 
-            <!-- תמונות הקטגוריות -->
+            <!-- Categories grid -->
             <GridLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -119,7 +83,7 @@
                 android:alignmentMode="alignMargins"
                 android:columnOrderPreserved="false">
 
-                <!-- לקנות -->
+                <!-- Shopping -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardShopping"
                     android:layout_width="0dp"
@@ -138,7 +102,7 @@
                             android:layout_height="match_parent"
                             android:src="@drawable/category_shopping"
                             android:scaleType="centerCrop"
-                            android:contentDescription="לקנות" />
+                            android:contentDescription="לקנות"/>
 
                         <TextView
                             android:layout_width="match_parent"
@@ -150,11 +114,11 @@
                             android:textColor="#5B2C43"
                             android:textSize="16sp"
                             android:textStyle="bold"
-                            android:background="#F7FFFFFF" />
+                            android:background="#F7FFFFFF"/>
                     </FrameLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- מקומות -->
+                <!-- Places -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardPlaces"
                     android:layout_width="0dp"
@@ -173,7 +137,7 @@
                             android:layout_height="match_parent"
                             android:src="@drawable/category_places"
                             android:scaleType="centerCrop"
-                            android:contentDescription="מקומות" />
+                            android:contentDescription="מקומות"/>
 
                         <TextView
                             android:layout_width="match_parent"
@@ -185,11 +149,11 @@
                             android:textColor="#5B2C43"
                             android:textSize="16sp"
                             android:textStyle="bold"
-                            android:background="#F7FFFFFF" />
+                            android:background="#F7FFFFFF"/>
                     </FrameLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- מתנות -->
+                <!-- Gifts -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardGifts"
                     android:layout_width="0dp"
@@ -208,7 +172,7 @@
                             android:layout_height="match_parent"
                             android:src="@drawable/category_gifts"
                             android:scaleType="centerCrop"
-                            android:contentDescription="מתנות" />
+                            android:contentDescription="מתנות"/>
 
                         <TextView
                             android:layout_width="match_parent"
@@ -220,11 +184,11 @@
                             android:textColor="#5B2C43"
                             android:textSize="16sp"
                             android:textStyle="bold"
-                            android:background="#F7FFFFFF" />
+                            android:background="#F7FFFFFF"/>
                     </FrameLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- רעיונות -->
+                <!-- Ideas -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardIdeas"
                     android:layout_width="0dp"
@@ -243,7 +207,7 @@
                             android:layout_height="match_parent"
                             android:src="@drawable/category_ideas"
                             android:scaleType="centerCrop"
-                            android:contentDescription="רעיונות" />
+                            android:contentDescription="רעיונות"/>
 
                         <TextView
                             android:layout_width="match_parent"
@@ -255,11 +219,11 @@
                             android:textColor="#5B2C43"
                             android:textSize="16sp"
                             android:textStyle="bold"
-                            android:background="#F7FFFFFF" />
+                            android:background="#F7FFFFFF"/>
                     </FrameLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- מתכונים -->
+                <!-- Recipes -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/cardRecipes"
                     android:layout_width="0dp"
@@ -278,7 +242,7 @@
                             android:layout_height="match_parent"
                             android:src="@drawable/category_recipes"
                             android:scaleType="centerCrop"
-                            android:contentDescription="מתכונים" />
+                            android:contentDescription="מתכונים"/>
 
                         <TextView
                             android:layout_width="match_parent"
@@ -290,11 +254,11 @@
                             android:textColor="#5B2C43"
                             android:textSize="16sp"
                             android:textStyle="bold"
-                            android:background="#F7FFFFFF" />
+                            android:background="#F7FFFFFF"/>
                     </FrameLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- הוספת קטגוריה -->
+                <!-- Add category -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/addCategoryCard"
                     android:layout_width="0dp"
@@ -318,7 +282,7 @@
                             android:text="+"
                             android:textColor="#FFFFFF"
                             android:textSize="42sp"
-                            android:background="#D778A0" />
+                            android:background="#D778A0"/>
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -327,7 +291,7 @@
                             android:textColor="#FFFFFF"
                             android:textSize="15sp"
                             android:textStyle="bold"
-                            android:layout_marginTop="12dp" />
+                            android:layout_marginTop="12dp"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
@@ -340,12 +304,48 @@
                 android:text="שמרי את הדברים הקטנים שעושים לך טוב ♡"
                 android:textColor="#B87A98"
                 android:textSize="13sp"
-                android:layout_marginTop="18dp" />
+                android:layout_marginTop="18dp"/>
+
+            <!-- KeepIt AI -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnOpenAI"
+                android:layout_width="match_parent"
+                android:layout_height="90dp"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="#E9A7C3"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="4dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="KeepIt AI ✨"
+                        android:textColor="#FFFFFF"
+                        android:textSize="22sp"
+                        android:textStyle="bold"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="בואי למצוא רעיונות חדשים!"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
     </ScrollView>
 
-    <!-- ניווט תחתון -->
+    <!-- Bottom navigation -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="70dp"
@@ -356,7 +356,7 @@
         android:paddingStart="8dp"
         android:paddingEnd="8dp">
 
-        <!-- בית -->
+        <!-- Home -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -369,7 +369,7 @@
                 android:layout_height="wrap_content"
                 android:text="⌂"
                 android:textColor="#C42F6D"
-                android:textSize="27sp" />
+                android:textSize="27sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
@@ -377,10 +377,10 @@
                 android:text="בית"
                 android:textColor="#C42F6D"
                 android:textSize="11sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
         </LinearLayout>
 
-        <!-- מועדפים -->
+        <!-- Favorites -->
         <LinearLayout
             android:id="@+id/navFavorites"
             android:layout_width="0dp"
@@ -396,17 +396,17 @@
                 android:layout_height="wrap_content"
                 android:text="♡"
                 android:textColor="#C7A0B4"
-                android:textSize="25sp" />
+                android:textSize="25sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="מועדפים"
                 android:textColor="#C7A0B4"
-                android:textSize="11sp" />
+                android:textSize="11sp"/>
         </LinearLayout>
 
-        <!-- הוספת פריט -->
+        <!-- Add item -->
         <androidx.cardview.widget.CardView
             android:id="@+id/homeAddButton"
             android:layout_width="54dp"
@@ -424,10 +424,10 @@
                 android:text="+"
                 android:textColor="#FFFFFF"
                 android:textSize="36sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"/>
         </androidx.cardview.widget.CardView>
 
-        <!-- תזכורות -->
+        <!-- Reminders -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -440,17 +440,17 @@
                 android:layout_height="wrap_content"
                 android:text="♧"
                 android:textColor="#C7A0B4"
-                android:textSize="25sp" />
+                android:textSize="25sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="תזכורות"
                 android:textColor="#C7A0B4"
-                android:textSize="11sp" />
+                android:textSize="11sp"/>
         </LinearLayout>
 
-        <!-- פרופיל -->
+        <!-- Profile -->
         <LinearLayout
             android:id="@+id/navProfile"
             android:layout_width="0dp"
@@ -466,14 +466,14 @@
                 android:layout_height="wrap_content"
                 android:text="♙"
                 android:textColor="#C7A0B4"
-                android:textSize="25sp" />
+                android:textSize="25sp"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="פרופיל"
                 android:textColor="#C7A0B4"
-                android:textSize="11sp" />
+                android:textSize="11sp"/>
         </LinearLayout>
 
     </LinearLayout>

@@ -1,3 +1,4 @@
+
 package com.example.keepit;
 
 import android.content.Intent;
@@ -11,7 +12,7 @@ import androidx.cardview.widget.CardView;
 public class HomeActivity extends AppCompatActivity {
 
     private CardView cardShopping, cardPlaces, cardGifts,
-            cardIdeas, cardRecipes, addCategoryCard;
+            cardIdeas, cardRecipes, addCategoryCard, btnOpenAI;
 
     private LinearLayout navProfile, navFavorites;
 
@@ -29,6 +30,17 @@ public class HomeActivity extends AppCompatActivity {
 
         navProfile = findViewById(R.id.navProfile);
         navFavorites = findViewById(R.id.navFavorites);
+
+        // AI button
+        btnOpenAI = findViewById(R.id.btnOpenAI);
+
+        btnOpenAI.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    HomeActivity.this,
+                    AiChatActivity.class
+            );
+            startActivity(intent);
+        });
 
         cardShopping.setOnClickListener(v ->
                 openCategory("לקנות"));
